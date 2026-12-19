@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat System Demo - Where to Find It</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        
+        .demo-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .demo-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .demo-header h1 {
+            margin: 0;
+            font-size: 2.5em;
+        }
+        
+        .demo-header p {
+            margin: 10px 0 0 0;
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .mockup-header {
+            background: linear-gradient(135deg, #2c3e50, #1e4d2b);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+        
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-placeholder {
+            width: 50px;
+            height: 50px;
+            background: #f39c12;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .chat-icon-demo {
+            position: relative;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+        
+        .chat-icon-demo:hover {
+            background: rgba(255,255,255,0.2);
+            transform: scale(1.1);
+        }
+        
+        .chat-icon-demo i {
+            font-size: 18px;
+        }
+        
+        .chat-badge {
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            background: #e74c3c;
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .notification-icon {
+            position: relative;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+        }
+        
+        .profile-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+        
+        .profile-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: #3498db;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .arrow-pointer {
+            position: absolute;
+            top: -30px;
+            right: 120px;
+            color: #e74c3c;
+            font-size: 24px;
+            animation: bounce 1s infinite;
+        }
+        
+        .arrow-text {
+            position: absolute;
+            top: -60px;
+            right: 60px;
+            background: #e74c3c;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+        
+        .arrow-text::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 8px solid transparent;
+            border-top-color: #e74c3c;
+        }
+        
+        .instructions {
+            padding: 40px;
+        }
+        
+        .step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .step-number {
+            background: #3498db;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+        
+        .step-content h3 {
+            margin: 0 0 10px 0;
+            color: #2c3e50;
+        }
+        
+        .step-content p {
+            margin: 0;
+            color: #555;
+            line-height: 1.6;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .feature-card {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        
+        .feature-card i {
+            font-size: 2.5em;
+            color: #3498db;
+            margin-bottom: 15px;
+        }
+        
+        .feature-card h4 {
+            margin: 0 0 10px 0;
+            color: #2c3e50;
+        }
+        
+        .feature-card p {
+            margin: 0;
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(52, 152, 219, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(52, 152, 219, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(52, 152, 219, 0); }
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        
+        .dashboard-list {
+            background: #e8f4fd;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .dashboard-list h4 {
+            margin: 0 0 15px 0;
+            color: #2c3e50;
+        }
+        
+        .dashboard-list ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+        }
+        
+        .dashboard-list li {
+            background: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            border-left: 3px solid #3498db;
+        }
+        
+        .dashboard-list li::before {
+            content: "✅";
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-container">
+        <div class="demo-header">
+            <h1>💬 Live Chat System</h1>
+            <p>Here's exactly where to find the chat system in your dashboards</p>
+        </div>
+        
+        <!-- Mockup Header -->
+        <div class="mockup-header">
+            <div class="logo-section">
+                <div class="logo-placeholder">DWU</div>
+                <div>
+                    <div style="font-size: 1.2em; font-weight: bold;">e-Learning</div>
+                    <div style="font-size: 0.9em; opacity: 0.8;">DIVINE WORD UNIVERSITY</div>
+                </div>
+            </div>
+            
+            <div class="header-right">
+                <div class="chat-icon-demo">
+                    <i class="fas fa-comments"></i>
+                    <span class="chat-badge">3</span>
+                </div>
+                
+                <div class="notification-icon">
+                    <i class="fas fa-bell"></i>
+                </div>
+                
+                <div class="profile-section">
+                    <div class="profile-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <span>Your Name</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+            
+            <div class="arrow-text">CHAT ICON HERE!</div>
+            <div class="arrow-pointer">↗</div>
+        </div>
+        
+        <div class="instructions">
+            <h2>📋 How to Use the Live Chat System</h2>
+            
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>🔍 Find the Chat Icon</h3>
+                    <p>Look in the <strong>top-right corner</strong> of your dashboard header. The chat icon looks like this: <strong>💬</strong> (comments icon). It appears before the notification bell and your profile dropdown.</p>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>📱 Click to Open Messages</h3>
+                    <p>Click the chat icon to open your message panel. You'll see recent conversations and a <strong>"+ New"</strong> button to start new conversations.</p>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>👥 Choose Who to Message</h3>
+                    <p>Click <strong>"+ New"</strong> to open the user selector. Browse users by role (Students, Staff, Admins) or search by name. Click any user to start chatting.</p>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3>💬 Start Chatting</h3>
+                    <p>Type your message and press Enter or click the send button. Messages are delivered instantly, and you'll see real-time conversations.</p>
+                </div>
+            </div>
+            
+            <div class="dashboard-list">
+                <h4>🎯 Available on All Dashboards:</h4>
+                <ul>
+                    <li>Student Dashboard</li>
+                    <li>Staff Dashboard</li>
+                    <li>Super Admin Dashboard</li>
+                    <li>Printing Admin Dashboard</li>
+                    <li>Catering Admin Dashboard</li>
+                    <li>Venue Admin Dashboard</li>
+                    <li>Staff Admin Dashboard</li>
+                </ul>
+            </div>
+            
+            <h3>🚀 Key Features</h3>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <i class="fas fa-bolt"></i>
+                    <h4>Real-time Messaging</h4>
+                    <p>Instant message delivery and notifications</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-users"></i>
+                    <h4>Cross-role Communication</h4>
+                    <p>Students can message any admin type</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-search"></i>
+                    <h4>User Search</h4>
+                    <p>Find users by name or browse by role</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-circle"></i>
+                    <h4>Online Status</h4>
+                    <p>See who's currently online and available</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-history"></i>
+                    <h4>Message History</h4>
+                    <p>View and continue past conversations</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h4>Mobile Friendly</h4>
+                    <p>Works perfectly on all devices</p>
+                </div>
+            </div>
+            
+            <div style="background: #d4edda; border: 1px solid #c3e6cb; border-radius: 10px; padding: 20px; margin-top: 30px;">
+                <h4 style="color: #155724; margin: 0 0 10px 0;">✅ Example Scenario:</h4>
+                <p style="color: #155724; margin: 0;"><strong>Micah (Student)</strong> clicks the chat icon → clicks "+ New" → selects "Printing Administrators" → chooses the printing admin → sends message: "Hi, my documents are ready for printing. When can I pick them up?" → <strong>Printing Admin</strong> receives notification and replies instantly!</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

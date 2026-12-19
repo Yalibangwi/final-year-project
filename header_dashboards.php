@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DWU e-Learning</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --dark-blue-grey: #2c3e50;
+            --dark-green: #1e4d2b;
+            --yellow: #f39c12;
+            --white: #ffffff;
+            --light-grey: #95a5a6;
+            --blue: #3498db;
+            --orange: #e67e22;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+        
+        body {
+            padding-top: 202px; /* Changed from 120px to 202px (36px utility + 120px header + 46px nav) */
+            color: var(--white);
+        }
+        
+        /* Top Utility Bar */
+        .utility-bar {
+            background-color: var(--dark-blue-grey);
+            padding: 8px 80px;
+            font-size: 13px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1001;
+            height: 36px;
+        }
+        
+        .utility-links, .social-icons {
+            display: flex;
+            align-items: center;
+        }
+        
+        .utility-links {
+            gap: 25px;
+        }
+        
+        .utility-links a {
+            color: var(--blue);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .utility-links i {
+            font-size: 12px;
+        }
+        
+        .social-icons {
+            gap: 2px;
+        }
+        
+        .social-icons a {
+            color: var(--blue);
+            font-size: 15px;
+            padding: 8px;
+            border-radius: 0px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 35px;
+            height: 35px;
+            text-decoration: none;
+        }
+        
+        .social-icons a.facebook:hover {
+            background-color: #1877f2;
+            color: white;
+        }
+        
+        .social-icons a.youtube:hover {
+            background-color: #ff0000;
+            color: white;
+        }
+        
+        .social-icons a.linkedin:hover {
+            background-color: #0077b5;
+            color: white;
+        }
+        
+        /* Main Header */
+        .main-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 80px;
+            background-color: var(--dark-green);
+            position: fixed;
+            top: 36px;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            height: 120px;
+        }
+        
+        .logo-container img {
+            height: 70px;
+            width: auto;
+        }
+        
+        .login-section {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 5px;
+        }
+        
+        .user-profile-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+        }
+        
+        .user-profile-dropdown {
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .user-profile-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--white);
+            font-size: 14px;
+            font-weight: 500;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: background-color 0.3s ease;
+        }
+        
+
+        
+        .user-name {
+            color: var(--blue);
+            font-weight: 600;
+        }
+        
+        .user-profile-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: var(--white);
+            min-width: 220px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+            border: 1px solid #e5e5e5;
+            border-radius: 4px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            margin-top: 3px;
+        }
+        
+        .user-profile-dropdown.active .user-profile-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .user-profile-menu-header {
+            padding: 8px 15px;
+            border-bottom: 1px solid #e5e5e5;
+            background-color: #f8f9fa;
+        }
+        
+        .user-profile-menu-header .user-name {
+            color: var(--blue);
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .user-profile-menu a {
+            color: #333333;
+            padding: 8px 15px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            border-bottom: 1px solid #f0f0f0;
+            transition: background-color 0.3s ease;
+        }
+        
+        .user-profile-menu a:hover {
+            background-color: var(--blue);
+            color: var(--white);
+        }
+        
+        .user-profile-menu a:last-child {
+            border-bottom: none;
+        }
+        
+        .user-profile-menu i {
+            width: 16px;
+            text-align: center;
+            font-size: 14px;
+        }
+        
+        .user-photo {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border: 2px solid var(--white);
+        }
+        
+
+        
+
+        
+        /* Navigation Bar */
+                 .nav-bar {
+             background-color: var(--dark-blue-grey);
+             padding: 0 60px;
+             position: fixed;
+             top: 156px; /* Changed from 120px to 156px (36px utility bar + 120px main header) */
+             left: 0;
+             right: 0;
+             z-index: 999;
+             height: 46px;
+             display: flex;
+             align-items: center;
+             border-bottom: 1px solid #e5e5e5;
+         }
+        
+        .main-nav {
+            display: flex;
+            list-style: none;
+        }
+        
+        .main-nav li {
+            margin-right: 0px;
+            position: relative;
+        }
+        
+        .main-nav a {
+            text-decoration: none;
+            color: var(--white);
+            font-weight: 500;
+            font-size: 13px;
+            padding: 12px 15px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .main-nav a.active {
+            background-color: rgb(41, 112, 245);
+            border-radius: 0px;
+        }
+        
+        .main-nav a:not(.active):hover {
+            background-color: var(--blue);
+            border-radius: 0px;
+        }
+        
+        .dropdown-icon {
+            font-size: 10px;
+        }
+        
+        /* Dropdown Menu */
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: white;
+            min-width: 220px;
+            box-shadow: 0 8px 16px rgba(247, 240, 240, 0.2);
+            border: 1px solid #e5e5e5;
+            border-radius: 0px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .main-nav li:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .dropdown-menu a {
+            color: #333333;
+            padding: 12px 15px;
+            text-decoration: none;
+            display: block;
+            font-size: 14px;
+            border-radius: 0;
+            border-bottom: 1px solid #e5e5e5;
+            transition: background-color 0.3s ease;
+        }
+        
+        .dropdown-menu a:hover {
+            background-color: var(--blue);
+            color: var(--white);
+        }
+        
+        .dropdown-menu a:first-child {
+            border-radius: 3px 3px 0 0;
+        }
+        
+        .dropdown-menu a:last-child {
+            border-radius: 0 0 3px 3px;
+            border-bottom: none;
+        }
+        
+        /* Mobile Menu Button */
+        .mobile-menu-btn {
+            display: none;
+            background-color: rgb(41, 112, 245);
+            color: var(--white);
+            border: none;
+            cursor: pointer;
+            padding: 12px 15px;
+            font-size: 16px;
+            border-radius: 0px;
+        }
+        
+        /* Mobile Home Button - Hidden by default */
+        .mobile-home-btn {
+            display: none;
+        }
+        
+        /* Mobile Menu */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 166px;
+            left: 0;
+            right: 0;
+            background-color: white;
+            z-index: 998;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        .mobile-menu.active {
+            display: block;
+        }
+        
+        .mobile-menu ul {
+            list-style: none;
+        }
+        
+                 .mobile-menu li {
+             border-bottom: 1px solid #e5e5e5;
+         }
+        
+                 .mobile-menu a {
+             color: #333333;
+             text-decoration: none;
+             padding: 15px 20px;
+             display: block;
+             font-size: 16px;
+             transition: background-color 0.3s ease;
+             background-color: var(--dark-blue-grey);
+             color: var(--white);
+         }
+        
+        .mobile-menu a:hover {
+            background-color: var(--blue);
+            color: white;
+        }
+        
+        .mobile-menu a.active {
+            background-color: rgb(41, 112, 245);
+            color: white;
+        }
+        
+        .mobile-menu .mobile-dropdown-toggle.active {
+            background-color: rgb(41, 112, 245);
+            color: white;
+        }
+        
+        .mobile-menu .dropdown-icon {
+            font-size: 10px;
+        }
+        
+        .mobile-menu .dropdown-menu {
+            position: static;
+            opacity: 1;
+            visibility: visible;
+            transform: none;
+            box-shadow: none;
+            background-color: white;
+            display: none;
+            border-radius: 0;
+        }
+        
+        .mobile-menu .dropdown-menu.active {
+            display: block;
+        }
+        
+                 .mobile-menu .dropdown-menu a {
+             padding: 12px 20px 12px 40px;
+             font-size: 14px;
+             color: #333333;
+             border-bottom: 1px solid #e5e5e5;
+             background-color: white;
+         }
+        
+        .mobile-menu .dropdown-menu a:hover {
+            background-color: var(--blue);
+            color: white;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1000px) {
+            body {
+                padding-top: 166px; /* This should remain the same as it's for mobile */
+            }
+            
+            .utility-bar {
+                padding: 8px 30px;
+                font-size: 11px;
+            }
+            
+            .utility-links {
+                gap: 15px;
+            }
+            
+            .social-icons {
+                gap: 1px;
+            }
+            
+            .social-icons a {
+                width: 30px;
+                height: 30px;
+                padding: 6px;
+            }
+            
+            .main-header {
+                padding: 0 30px;
+                height: 70px;
+            }
+            
+            .logo-container img {
+                height: 50px;
+            }
+            
+            .user-profile-section {
+                gap: 8px;
+            }
+            
+                         .user-photo {
+                 width: 45px;
+                 height: 45px;
+             }
+            
+            .user-profile-header {
+                font-size: 12px;
+                padding: 6px 10px;
+            }
+            
+            
+            
+            .nav-bar {
+                padding: 0 30px;
+                top: 106px; /* This should remain the same as it's for mobile */
+                height: 60px;
+            }
+            
+            .main-nav {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 40px;
+                height: 40px;
+            }
+            
+                         .nav-bar {
+                 justify-content: space-between;
+                 align-items: center;
+             }
+             
+             .mobile-home-btn {
+                 display: block;
+                 background-color: rgb(41, 112, 245);
+                 color: var(--white);
+                 text-decoration: none;
+                 padding: 12px 15px;
+                 border-radius: 0px;
+                 font-weight: 500;
+                 font-size: 15px;
+             }
+        }
+        
+        @media (max-width: 400px) {
+            .main-header {
+                flex-direction: column;
+                justify-content: center;
+                gap: 10px;
+                height: auto;
+                padding: 15px 10px;
+                min-height: 120px;
+            }
+            
+            .logo-container {
+                order: 1;
+            }
+            
+            .logo-container img {
+                height: 45px;
+            }
+            
+            .login-section {
+                order: 2;
+                align-items: center;
+                width: 100%;
+                gap: 5px;
+            }
+            
+            .user-profile-section {
+                justify-content: center;
+                gap: 5px;
+                flex-wrap: wrap;
+                width: 100%;
+                max-width: 280px;
+            }
+            
+                         .user-photo {
+                 width: 40px;
+                 height: 40px;
+             }
+            
+            .user-profile-header {
+                font-size: 10px;
+                padding: 4px 8px;
+            }
+            
+            
+            
+            body {
+                padding-top: 180px;
+            }
+            
+            .nav-bar {
+                top: 120px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .utility-links {
+                gap: 8px;
+            }
+            
+            .utility-links a {
+                font-size: 9px;
+            }
+            
+            .social-icons {
+                gap: 0px;
+            }
+            
+            .social-icons a {
+                width: 26px;
+                height: 26px;
+                font-size: 11px;
+                padding: 4px;
+            }
+        }
+        
+        @media (max-width: 320px) {
+            .main-header {
+                padding: 10px 5px;
+                gap: 8px;
+            }
+            
+            .logo-container img {
+                height: 35px;
+            }
+            
+            .user-profile-section {
+                gap: 3px;
+                max-width: 250px;
+            }
+            
+                         .user-photo {
+                 width: 35px;
+                 height: 35px;
+             }
+            
+            .user-profile-header {
+                font-size: 8px;
+                padding: 3px 6px;
+            }
+            
+            
+            
+            body {
+                padding-top: 160px;
+            }
+            
+            .nav-bar {
+                top: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Utility Bar -->
+    <div class="utility-bar">
+        <div class="utility-links">
+            <a href="https://www.dwu.ac.pg/en/" target="_blank">
+                <i class="fas fa-link"></i>
+                https://www.dwu.ac.pg/en/
+            </a>
+            <a href="mailto:info@dwu.ac.pg">
+                <i class="fas fa-envelope"></i>
+                info@dwu.ac.pg
+            </a>
+        </div>
+        
+        <div class="social-icons">
+            <a href="#" aria-label="Facebook" class="facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="YouTube" class="youtube"><i class="fab fa-youtube"></i></a>
+            <a href="#" aria-label="LinkedIn" class="linkedin"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+    </div>
+    
+    <!-- Main Header with Logo and Login -->
+    <header class="main-header">
+        <div class="logo-container">
+            <img src="logo.png" alt="DWU Logo">
+        </div>
+        
+        <div class="login-section">
+            <div class="user-profile-section">
+                <div class="user-profile-dropdown">
+                                         <div class="user-profile-header">
+                         <img src="./uploads/profile_images/<?= htmlspecialchars($_SESSION['profile_image'] ?? 'default-avatar.png') ?>" alt="<?= htmlspecialchars($full_name) ?>" class="user-photo">
+                         <span class="user-name"><?= htmlspecialchars($full_name) ?></span>
+                         <i class="fas fa-chevron-down"></i>
+                     </div>
+                                         <div class="user-profile-menu">
+                         <div class="user-profile-menu-header">
+                             <span class="user-name"><?= htmlspecialchars($full_name) ?></span>
+                         </div>
+                                                   <a href="student_dashboard.php"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                          <a href="profile.php"><i class="fas fa-user"></i> Profile</a>
+                          <a href="gradebook.php"><i class="fas fa-table"></i> Gradebook</a>
+                          <a href="vup.php"><i class="fas fa-cog"></i> VUP</a>
+                          <a href="messages.php"><i class="fas fa-comments"></i> Messages</a>
+                          <a href="preferences.php"><i class="fas fa-cog"></i> Preferences</a>
+                          <a href="logout.php"><i class="fas fa-sign-out-alt"></i> Log out</a>
+                     </div>
+                </div>
+                
+            </div>
+        </div>
+    </header>
+    
+    <!-- Navigation Bar -->
+    <nav class="nav-bar">
+        <a href="student_dashboard.php" class="mobile-home-btn">Dashboard</a>
+        <ul class="main-nav">
+            <li><a href="student_dashboard.php" class="active">Dashboard</a></li>
+            <li><a href="book_venue.php">Book Venue</a></li>
+            <li><a href="print_document.php">Print Document</a></li>
+            <li><a href="my_bookings.php">My Bookings</a></li>
+            <li>
+                <a href="#">Other Services <i class="fas fa-chevron-down dropdown-icon"></i></a>
+                <div class="dropdown-menu">
+                    <a href="https://intranet.dwu.ac.pg/index.php?option=com_content&view=category&layout=blog&id=37&Itemid=12">Pastoral Care</a>
+                    <a href="https://learninghub.dwu.ac.pg/course/index.php?categoryid=224">Student Programs</a>
+                    <a href="https://servicedesk.dwu.ac.pg">Service Desk</a>
+                    <a href="http://library.dwu.ac.pg:8080/liberty3/libraryHome.do">DWU Library OPAC</a>
+                    <a href="https://ebookcentral.proquest.com/lib/divineword/home.action">ProQuest eBooks</a>
+                    <a href="https://www.jstor.org/">JSTOR Portal</a>
+                </div>
+            </li>
+        </ul>
+        <button class="mobile-menu-btn" aria-label="Menu">
+            <i class="fas fa-bars"></i>
+        </button>
+    </nav>
+    
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <ul>
+            <li><a href="book_venue.php">Book Venue</a></li>
+            <li><a href="print_document.php">Print Document</a></li>
+            <li><a href="my_bookings.php">My Bookings</a></li>
+            <li>
+                <a href="#" class="mobile-dropdown-toggle">Other Services <i class="fas fa-chevron-down"></i></a>
+                <div class="dropdown-menu">
+                    <a href="https://intranet.dwu.ac.pg/index.php?option=com_content&view=category&layout=blog&id=37&Itemid=12">Pastoral Care</a>
+                    <a href="https://learninghub.dwu.ac.pg/course/index.php?categoryid=224">Student Programs</a>
+                    <a href="https://servicedesk.dwu.ac.pg">Service Desk</a>
+                    <a href="http://library.dwu.ac.pg:8080/liberty3/libraryHome.do">DWU Library OPAC</a>
+                    <a href="https://ebookcentral.proquest.com/lib/divineword/home.action">ProQuest eBooks</a>
+                    <a href="https://www.jstor.org/">JSTOR Portal</a>
+                </div>
+            </li>
+        </ul>
+    </div>
+
+         <script>
+         // User profile dropdown functionality
+         const userProfileDropdown = document.querySelector('.user-profile-dropdown');
+         
+         // Toggle user profile dropdown on click
+         userProfileDropdown.addEventListener('click', function(e) {
+             e.stopPropagation();
+             this.classList.toggle('active');
+         });
+         
+         // Close user profile dropdown when clicking outside
+         document.addEventListener('click', function(e) {
+             if (!userProfileDropdown.contains(e.target)) {
+                 userProfileDropdown.classList.remove('active');
+             }
+         });
+         
+         // Mobile menu functionality
+         const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+         const mobileMenu = document.getElementById('mobileMenu');
+         const mobileDropdownToggles = document.querySelectorAll('.mobile-dropdown-toggle');
+
+        // Toggle mobile menu
+        mobileMenuBtn.addEventListener('click', function() {
+            mobileMenu.classList.toggle('active');
+            
+            // If closing the menu, collapse all submenus
+            if (!mobileMenu.classList.contains('active')) {
+                const activeDropdowns = mobileMenu.querySelectorAll('.dropdown-menu.active');
+                activeDropdowns.forEach(dropdown => {
+                    dropdown.classList.remove('active');
+                });
+                
+                // Reset all chevron rotations
+                const chevrons = mobileMenu.querySelectorAll('.mobile-dropdown-toggle .fas');
+                chevrons.forEach(chevron => {
+                    chevron.style.transform = 'rotate(0deg)';
+                });
+                
+                                 // Remove active class from all toggle buttons
+                 const toggleButtons = mobileMenu.querySelectorAll('.mobile-dropdown-toggle');
+                 toggleButtons.forEach(button => {
+                     button.classList.remove('active');
+                 });
+            }
+        });
+
+                 // Toggle dropdown menus in mobile view
+         mobileDropdownToggles.forEach(toggle => {
+             toggle.addEventListener('click', function(e) {
+                 e.preventDefault();
+                 const dropdownMenu = this.nextElementSibling;
+                 const isCurrentlyActive = this.classList.contains('active');
+                 
+                 // Remove active class from all other toggle buttons (but keep dropdowns open)
+                 mobileDropdownToggles.forEach(otherToggle => {
+                     if (otherToggle !== this) {
+                         otherToggle.classList.remove('active');
+                     }
+                 });
+                 
+                 // Toggle current dropdown menu
+                 dropdownMenu.classList.toggle('active');
+                 
+                 // Set active class based on whether dropdown is now open
+                 if (dropdownMenu.classList.contains('active')) {
+                     this.classList.add('active');
+                 } else {
+                     this.classList.remove('active');
+                 }
+                 
+                 // Rotate chevron icon
+                 const chevron = this.querySelector('.fas');
+                 chevron.style.transform = dropdownMenu.classList.contains('active') ? 'rotate(180deg)' : 'rotate(0deg)';
+             });
+         });
+
+                 // Close mobile menu when clicking outside
+         document.addEventListener('click', function(e) {
+             if (!mobileMenu.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+                 mobileMenu.classList.remove('active');
+                 
+                 // Collapse all submenus when menu is closed
+                 const activeDropdowns = mobileMenu.querySelectorAll('.dropdown-menu.active');
+                 activeDropdowns.forEach(dropdown => {
+                     dropdown.classList.remove('active');
+                 });
+                 
+                 // Reset all chevron rotations
+                 const chevrons = mobileMenu.querySelectorAll('.mobile-dropdown-toggle .fas');
+                 chevrons.forEach(chevron => {
+                     chevron.style.transform = 'rotate(0deg)';
+                 });
+                 
+                 // Remove active class from all toggle buttons
+                 const toggleButtons = mobileMenu.querySelectorAll('.mobile-dropdown-toggle');
+                 toggleButtons.forEach(button => {
+                     button.classList.remove('active');
+                 });
+             }
+         });
+    </script>

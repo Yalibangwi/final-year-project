@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Catering Form</title>
+</head>
+<body>
+    <h1>Test Catering Form Submission</h1>
+    
+    <form method="POST" action="request_catering.php">
+        <div>
+            <label for="event_name">Event Name:</label>
+            <input type="text" id="event_name" name="event_name" value="Test Event" required>
+        </div>
+        
+        <div>
+            <label for="event_date">Event Date:</label>
+            <input type="date" id="event_date" name="event_date" value="2024-12-25" required>
+        </div>
+        
+        <div>
+            <label for="event_time">Event Time:</label>
+            <input type="time" id="event_time" name="event_time" value="18:00" required>
+        </div>
+        
+        <div>
+            <label for="number_of_guests">Number of Guests:</label>
+            <input type="number" id="number_of_guests" name="number_of_guests" value="10" min="5" max="200" required>
+        </div>
+        
+        <div>
+            <label for="menu_type">Additional Preferences:</label>
+            <textarea id="menu_type" name="menu_type" required>Test preferences</textarea>
+        </div>
+        
+        <!-- Test hidden inputs for menu selection -->
+        <input type="hidden" name="menu_selection[]" value="1">
+        <input type="hidden" name="menu_selection[]" value="2">
+        
+        <div>
+            <label for="payment_screenshot">Payment Screenshot:</label>
+            <input type="file" id="payment_screenshot" name="payment_screenshot" accept="image/*" required>
+        </div>
+        
+        <button type="submit">Submit Test Form</button>
+    </form>
+    
+    <script>
+        // Add some debugging
+        document.querySelector('form').addEventListener('submit', function(e) {
+            console.log('Form submitted');
+            console.log('Form data:', new FormData(this));
+            
+            // Log all form inputs
+            const inputs = this.querySelectorAll('input, textarea');
+            inputs.forEach(input => {
+                console.log(input.name + ':', input.value);
+            });
+        });
+    </script>
+</body>
+</html>

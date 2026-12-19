@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-time Catering Menu Updates - Demo</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+        }
+        .demo-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .demo-header {
+            background: linear-gradient(135deg, #e67e22 0%, #f39c12 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .feature-item {
+            padding: 20px;
+            border-bottom: 1px solid #f0f0f0;
+            transition: all 0.3s ease;
+        }
+        .feature-item:hover {
+            background: #f8f9fa;
+            transform: translateX(5px);
+        }
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+            animation: pulse 2s infinite;
+        }
+        .status-active {
+            background: #28a745;
+        }
+        .status-pending {
+            background: #ffc107;
+        }
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        .instruction-step {
+            background: #f8f9fa;
+            border-left: 4px solid #e67e22;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 0 8px 8px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-10">
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <h1 class="mb-3">
+                            <i class="fas fa-utensils me-3"></i>
+                            Real-time Catering Menu Updates
+                        </h1>
+                        <p class="mb-0 opacity-90">Seamless synchronization between admin settings and staff forms</p>
+                    </div>
+                    
+                    <div class="p-4">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h3 class="text-primary mb-4">
+                                    <i class="fas fa-cogs me-2"></i>
+                                    Implementation Features
+                                </h3>
+                                
+                                <div class="feature-item">
+                                    <h5>
+                                        <span class="status-indicator status-active"></span>
+                                        Real-time Menu Updates
+                                    </h5>
+                                    <p class="text-muted mb-0">Staff forms automatically refresh menu items every 10 seconds when admin makes changes</p>
+                                </div>
+                                
+                                <div class="feature-item">
+                                    <h5>
+                                        <span class="status-indicator status-active"></span>
+                                        Visual Notifications
+                                    </h5>
+                                    <p class="text-muted mb-0">Toast notifications alert staff when menu items are updated, added, or disabled</p>
+                                </div>
+                                
+                                <div class="feature-item">
+                                    <h5>
+                                        <span class="status-indicator status-active"></span>
+                                        Availability Filtering
+                                    </h5>
+                                    <p class="text-muted mb-0">Only available menu items are shown to staff, disabled items are automatically hidden</p>
+                                </div>
+                                
+                                <div class="feature-item">
+                                    <h5>
+                                        <span class="status-indicator status-active"></span>
+                                        Selection Persistence
+                                    </h5>
+                                    <p class="text-muted mb-0">User selections are preserved during menu updates to prevent data loss</p>
+                                </div>
+                                
+                                <div class="feature-item">
+                                    <h5>
+                                        <span class="status-indicator status-active"></span>
+                                        Multi-platform Support
+                                    </h5>
+                                    <p class="text-muted mb-0">Works on both main catering request form and staff dashboard modal</p>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <h3 class="text-success mb-4">
+                                    <i class="fas fa-play-circle me-2"></i>
+                                    How to Test
+                                </h3>
+                                
+                                <div class="instruction-step">
+                                    <h6><i class="fas fa-user-tie me-2 text-warning"></i>Step 1: Admin Side</h6>
+                                    <p class="mb-0">Log in as catering admin and go to <strong>Catering Settings</strong> page</p>
+                                </div>
+                                
+                                <div class="instruction-step">
+                                    <h6><i class="fas fa-users me-2 text-info"></i>Step 2: Staff Side</h6>
+                                    <p class="mb-0">In another browser/tab, log in as staff and open the <strong>Catering Request Form</strong></p>
+                                </div>
+                                
+                                <div class="instruction-step">
+                                    <h6><i class="fas fa-edit me-2 text-primary"></i>Step 3: Make Changes</h6>
+                                    <p class="mb-0">As admin, add, edit, or disable menu items in the settings</p>
+                                </div>
+                                
+                                <div class="instruction-step">
+                                    <h6><i class="fas fa-magic me-2 text-success"></i>Step 4: Watch Magic</h6>
+                                    <p class="mb-0">Staff form updates automatically within 10 seconds with notification</p>
+                                </div>
+                                
+                                <div class="mt-4 p-3 bg-light rounded">
+                                    <h6 class="text-primary">
+                                        <i class="fas fa-lightbulb me-2"></i>
+                                        Technical Details
+                                    </h6>
+                                    <ul class="mb-0 small">
+                                        <li><strong>Update Frequency:</strong> Every 10 seconds for request form, 15 seconds for modal</li>
+                                        <li><strong>Notification System:</strong> File-based with cURL triggers</li>
+                                        <li><strong>Data Validation:</strong> Timestamp comparison to detect changes</li>
+                                        <li><strong>Fallback Support:</strong> Default menu items if API fails</li>
+                                        <li><strong>Performance:</strong> Minimal server load with efficient queries</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-5 p-4 bg-primary text-white rounded">
+                            <div class="row align-items-center">
+                                <div class="col-md-8">
+                                    <h4 class="mb-2">
+                                        <i class="fas fa-rocket me-2"></i>
+                                        Ready to Experience Real-time Updates?
+                                    </h4>
+                                    <p class="mb-0 opacity-90">Start testing the seamless integration between catering admin and staff systems</p>
+                                </div>
+                                <div class="col-md-4 text-end">
+                                    <a href="catering_settings.php" class="btn btn-light btn-lg me-2">
+                                        <i class="fas fa-cog"></i> Admin Panel
+                                    </a>
+                                    <a href="request_catering.php" class="btn btn-warning btn-lg">
+                                        <i class="fas fa-utensils"></i> Staff Form
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
